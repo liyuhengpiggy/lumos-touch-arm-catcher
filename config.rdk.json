@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "version": "1.0",
+    "updated_at": "2025-08-27T03:25:40"
+  },
+  "camera": {
+    "source": "/dev/v4l/by-id/usb-ZC_USB_Camera_200901010001-video-index0",
+    "width": 640,
+    "height": 480,
+    "fps": 60,
+    "calibrated": true,
+    "calibration_time": "2025-08-27T02:45:13",
+    "reprojection_error_px": 0.7842,
+    "camera_matrix": [
+      [
+        264.848216,
+        0.0,
+        324.978502
+      ],
+      [
+        0.0,
+        265.107071,
+        225.323805
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "dist_coeffs": [
+      0.059991,
+      0.02161,
+      0.000181,
+      0.001199,
+      -0.04296
+    ]
+  },
+  "hand_eye": {
+    "calibrated": true,
+    "calibration_time": "2025-08-27T02:45:49",
+    "T_end_camera": [
+      [
+        6e-05,
+        -0.364258,
+        0.931298,
+        -0.02011
+      ],
+      [
+        -0.999717,
+        0.022121,
+        0.008716,
+        -0.005598
+      ],
+      [
+        -0.023776,
+        -0.931035,
+        -0.364154,
+        0.145866
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "ball": {
+    "radius_mm": 41.5,
+    "radius_uncertainty_mm": null,
+    "calibration_method": "人工确认：由已知直径换算",
+    "calibration_samples": 1,
+    "calibration_time": "2025-08-27T03:25:40"
+  },
+  "detector": {
+    "hsv_lower": [
+      2,
+      90,
+      70
+    ],
+    "hsv_upper": [
+      30,
+      255,
+      255
+    ],
+    "hsv_lower_wrap": [
+      179,
+      125,
+      208
+    ],
+    "hsv_upper_wrap": [
+      179,
+      255,
+      255
+    ],
+    "use_wrap_band": false,
+    "adaptive_hsv": false,
+    "adaptive_alpha": 0.04,
+    "min_chroma_diff": 75,
+    "min_radius_px": 7.0,
+    "max_radius_ratio": 0.4,
+    "min_circularity": 0.55,
+    "min_fill_ratio": 0.5,
+    "min_solidity": 0.7,
+    "min_confidence": 0.5,
+    "use_ransac_circle": true,
+    "roi_scale": 3.2,
+    "roi_min_half_size": 85,
+    "max_lost_for_roi": 6,
+    "exclusion_zones_norm": [],
+    "yolo_enabled": false,
+    "yolo_model": "yolov8n.pt",
+    "extra_targets": []
+  },
+  "visual_servo": {
+    "target_u_norm": 0.5,
+    "target_v_norm": 0.5,
+    "kp_x": 0.85,
+    "ki_x": 0.05,
+    "kd_x": 0.08,
+    "kp_y": 0.85,
+    "ki_y": 0.05,
+    "kd_y": 0.08,
+    "kp_z": 0.4,
+    "target_radius_px": 55.0,
+    "depth_enabled": false,
+    "deadband_px": 10.0,
+    "max_joint_vel_deg_s": 15.0,
+    "max_joint_acc_deg_s2": 180.0,
+    "cmd_smooth_alpha": 0.45,
+    "yaw_sign": -1.0,
+    "pitch_sign": 1.0,
+    "base_yaw_share": 0.45,
+    "fixed_orientation": true
+  },
+  "robot": {
+    "can_interface": "can0",
+    "sdk_dir": "/home/sunrise/startouch_sdk",
+    "gripper": true,
+    "grasp_offset_end_m": [
+      0.17334,
+      0.0,
+      0.0
+    ],
+    "control_hz": 50.0,
+    "workspace_radius_min_m": 0.15,
+    "workspace_radius_max_m": 0.62,
+    "workspace_z_min_m": 0.05,
+    "workspace_z_max_m": 0.65,
+    "ready_joints_deg": [
+      0.0,
+      20.0,
+      -45.0,
+      25.0,
+      0.0,
+      0.0
+    ]
+  },
+  "catcher": {
+    "gravity_m_s2": 9.81,
+    "catch_plane_x_m": 0.35,
+    "catch_plane_z_m": 0.32,
+    "catch_mode": "fixed_plane_x",
+    "system_latency_sec": 0.045,
+    "min_lead_time_sec": 0.12,
+    "max_lead_time_sec": 1.5,
+    "max_arm_speed_m_s": 0.85,
+    "min_track_points": 6,
+    "grasp_tolerance_m": 0.025,
+    "gripper_close_lead_sec": 0.0,
+    "gripper_close_window_sec": 0.07,
+    "gripper_max_opening_mm": 80.0
+  },
+  "grasp": {
+    "lookdown_joints_deg": [
+      1.5409141892394482,
+      62.04092093838568,
+      -62.34691808234804,
+      61.713066855568776,
+      9.912121770497727,
+      1.9780529663286532
+    ],
+    "approach_distance_m": 0.05,
+    "lift_distance_m": 0.05,
+    "position_tolerance_m": 0.01,
+    "max_joint_vel_deg_s": 15.0,
+    "gripper_settle_sec": 0.6,
+    "gripper_open_clearance_mm": 2.0,
+    "gripper_hold_preload_mm": 1.0,
+    "fixed_grasp_z_m": "ball_radius"
+  }
+}

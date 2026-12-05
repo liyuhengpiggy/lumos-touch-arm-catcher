@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9x6 内角点精准物理尺寸棋盘格（10x7 方格）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      color: #222;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .toolbar {
+      position: fixed;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 6px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      z-index: 10;
+      white-space: nowrap;
+    }
+    .toolbar button, .toolbar select {
+      padding: 3px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #f7f7f7;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .toolbar button:hover { background: #eaeaea; }
+    .badge {
+      background: #e8f5e9;
+      color: #1b5e20;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .board-wrap {
+      padding: 32px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+    }
+    .hidden { display: none !important; }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      .toolbar { display: none !important; }
+      html, body { background: #fff; }
+      .board-wrap { padding: 0; }
+      canvas { width: 220mm !important; height: 154mm !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" id="toolbar">
+    <span><strong>9×6 内角点</strong></span>
+    <label>单格边长:
+      <select id="mmSelect">
+        <option value="20" selected>20.0 mm（推荐，全屏）</option>
+        <option value="18">18.0 mm</option>
+        <option value="15">15.0 mm（适合分屏）</option>
+      </select>
+    </label>
+    <span class="badge" id="info">实测基准 344×194mm / 1920×1080</span>
+    <button onclick="toggleFull()">全屏</button>
+    <button onclick="hideToolbar()">隐藏工具栏（双击恢复）</button>
+  </div>
+  <div class="board-wrap">
+    <canvas id="board"></canvas>
+  </div>
+  <script>
+    // 从本机显示器 EDID 读取的精准物理参数（BOE0C29 15.6" 1920x1080）
+    const PANEL_W_MM = 344.0;
+    const PANEL_H_MM = 194.0;
+    const PANEL_W_PX = 1920.0;
+    const PANEL_H_PX = 1080.0;
+    const PX_PER_MM_X = PANEL_W_PX / PANEL_W_MM; // 5.5814 px/mm
+    const PX_PER_MM_Y = PANEL_H_PX / PANEL_H_MM; // 5.5670 px/mm
+
+    const COLS = 10; // 9 inner corners
+    const ROWS = 7;  // 6 inner corners
+    const canvas = document.getElementById('board');
+    const ctx = canvas.getContext('2d');
+    const mmSelect = document.getElementById('mmSelect');
+    const info = document.getElementById('info');
+    const toolbar = document.getElementById('toolbar');
+
+    function draw() {
+      const targetMm = Number(mmSelect.value);
+      const dpr = window.devicePixelRatio || 1;
+      // 物理像素整数格，保证每格清晰无锯齿，且纵横比例严格按物理毫米
+      const sqPhysX = Math.round(targetMm * PX_PER_MM_X);
+      const sqPhysY = Math.round(targetMm * PX_PER_MM_Y);
+      const actualMmX = (sqPhysX / PX_PER_MM_X).toFixed(2);
+      const actualMmY = (sqPhysY / PX_PER_MM_Y).toFixed(2);
+
+      const physW = sqPhysX * COLS;
+      const physH = sqPhysY * ROWS;
+
+      canvas.width = physW;
+      canvas.height = physH;
+      canvas.style.width = (physW / dpr) + 'px';
+      canvas.style.height = (physH / dpr) + 'px';
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, physW, physH);
+      ctx.fillStyle = '#000000';
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if ((r + c) % 2 === 0) {
+            ctx.fillRect(c * sqPhysX, r * sqPhysY, sqPhysX, sqPhysY);
+          }
+        }
+      }
+      info.textContent = `单格 ${actualMmX}×${actualMmY} mm（总 ${(actualMmX * COLS).toFixed(0)}×${(actualMmY * ROWS).toFixed(0)} mm，DPR=${dpr.toFixed(2)}）`;
+    }
+
+    function toggleFull() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function hideToolbar() { toolbar.classList.add('hidden'); }
+    document.body.addEventListener('dblclick', () => toolbar.classList.toggle('hidden'));
+    mmSelect.addEventListener('change', draw);
+    window.addEventListener('resize', draw);
+    draw();
+  </script>
+</body>
+</html>
