@@ -1,0 +1,20 @@
+{
+  "seed": 2531,
+  "targets": 120,
+  "hits": 109,
+  "first_candidate_hits": 109,
+  "candidate_checks": 164,
+  "ring_inner_diameter_m": 0.3,
+  "target_range_m": [
+    0.85,
+    3.1
+  ],
+  "target_height_m": [
+    0.5,
+    1.15
+  ],
+  "azimuth_limit_deg": 75,
+  "mean_crossing_offset_m": 0.027908554913746234,
+  "max_crossing_offset_m": 0.4698677336470191,
+  "minimum_hit_clearance_lower_bound_m": 0.026403823033524527
+}

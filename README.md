@@ -1,5 +1,7 @@
 # Microban 的 MuJoCo 强化学习环境
 
+Lumos Touch 投球仿真、30 cm 穿环策略和队友上手命令见 [投球仿真交接](README_THROW.md)。
+
 ## 在 Windows PowerShell 中运行
 
 当前工作区已配置 Python 3.12 虚拟环境。以下命令在项目根目录执行。
